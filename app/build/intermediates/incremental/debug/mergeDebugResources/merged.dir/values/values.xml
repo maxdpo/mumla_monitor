@@ -3,6 +3,7 @@
     <string name="app_name">MumlaMonitor</string>
     <string name="btn_battery">2. Escludi da ottimizzazione batteria</string>
     <string name="btn_overlay">1. Permesso \"Mostra sopra altre app\"</string>
+    <string name="btn_overlay_ok">1. ✔ \"Mostra sopra altre app\" attivo</string>
     <string name="btn_start">Avvia controllo</string>
     <string name="btn_stop">Ferma controllo</string>
     <string name="intro">Controlla ogni minuto che Mumla sia aperta e, se la trova chiusa, la riapre in primo piano. Concedi i due permessi qui sotto una sola volta.</string>
@@ -10,4 +11,6 @@
     <string name="mode_process">Solo se è chiusa (processo terminato o crash)</string>
     <string name="mode_title">Quando riaprire Mumla:</string>
     <string name="mode_window">Anche se è tolta dalle app recenti (consigliato)</string>
+    <string name="overlay_auto_hint">Attiva l\'interruttore di MumlaMonitor, poi torna indietro</string>
+    <string name="overlay_no_settings">Pagina del permesso non disponibile: usa concedi_permessi.bat dal PC</string>
 </resources>

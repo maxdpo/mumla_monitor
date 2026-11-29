@@ -2,6 +2,7 @@ package it.iw2dpo.mumlamonitor;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -16,6 +17,7 @@ import android.provider.Settings;
 import android.widget.Button;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /**
  * IW2DPO - Schermata di configurazione: concede i permessi necessari e
@@ -24,6 +26,10 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
 
     private TextView status;
+    private Button overlayButton;
+
+    /** 29-11-2026: la pagina del permesso si apre da sola una volta per avvio dell'app. */
+    private static boolean overlayAutoAsked = false;
 
     private final BroadcastReceiver statusReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) { refresh(); }
@@ -35,10 +41,8 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         status = findViewById(R.id.status);
 
-        Button overlay = findViewById(R.id.btn_overlay);
-        overlay.setOnClickListener(v -> startActivity(new Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:" + getPackageName()))));
+        overlayButton = findViewById(R.id.btn_overlay);
+        overlayButton.setOnClickListener(v -> openOverlaySettings());
 
         // Modalita' di controllo (22-11-2026-2)
         RadioGroup modes = findViewById(R.id.mode_group);
@@ -79,6 +83,30 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * 29-11-2026: Android non permette a un'app di concedersi da sola "Mostra sopra altre app"
+     * (serve un tocco dell'utente o ADB: vedi concedi_permessi.bat). Apriamo direttamente la
+     * pagina giusta; se il firmware non la ha, proviamo la lista generale e poi i dettagli app.
+     */
+    private void openOverlaySettings() {
+        Intent[] tries = {
+                new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getPackageName())),
+                new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION),
+                new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName()))
+        };
+        for (Intent i : tries) {
+            try {
+                startActivity(i);
+                return;
+            } catch (ActivityNotFoundException | SecurityException ignored) {
+                // pagina non presente su questo firmware: provo la successiva
+            }
+        }
+        Toast.makeText(this, R.string.overlay_no_settings, Toast.LENGTH_LONG).show();
+    }
+
     private void requestIgnoreBattery() {
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         if (pm.isIgnoringBatteryOptimizations(getPackageName())) {
@@ -99,6 +127,14 @@ public class MainActivity extends Activity {
             registerReceiver(statusReceiver, f);
         }
         refresh();
+
+        // 29-11-2026: permesso "Mostra sopra altre app" chiesto in automatico, senza
+        // dover premere il pulsante 1: si apre la pagina, basta attivare l'interruttore.
+        if (!Settings.canDrawOverlays(this) && !overlayAutoAsked) {
+            overlayAutoAsked = true;
+            Toast.makeText(this, R.string.overlay_auto_hint, Toast.LENGTH_LONG).show();
+            openOverlaySettings();
+        }
     }
 
     @Override
@@ -120,5 +156,6 @@ public class MainActivity extends Activity {
                 + "Ultimo controllo:\n" + p.getString(WatchdogService.KEY_LAST_CHECK, "-") + "\n\n"
                 + "Riaperture di Mumla: " + p.getInt(WatchdogService.KEY_RESTARTS, 0);
         status.setText(s);
+        overlayButton.setText(overlayOk ? R.string.btn_overlay_ok : R.string.btn_overlay);
     }
 }

@@ -74,6 +74,9 @@ public class WatchdogService extends Service {
 
     private static final String CHANNEL_ID = "watchdog";
     private static final int NOTIF_ID = 1;
+    /** 29-11-2026: canale/notifica del piano B (apertura con notifica a schermo intero). */
+    private static final String ALERT_CHANNEL_ID = "apertura_mumla";
+    private static final int ALERT_NOTIF_ID = 2;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private PowerManager.WakeLock wakeLock;
@@ -181,6 +184,7 @@ public class WatchdogService extends Service {
             return;
         }
         if (visible > 0) {
+            cancelFullScreenLaunch();
             notVisibleCount = 0;
             updateStatus("Mumla attiva e in primo piano");
             return;
@@ -223,6 +227,32 @@ public class WatchdogService extends Service {
         wl.acquire(10_000L);
     }
 
+    /**
+     * 29-11-2026: piano B quando manca "Mostra sopra altre app". Una notifica con
+     * full-screen intent e' l'avvio dal background che Android consente senza permessi
+     * speciali (come le chiamate in arrivo): a schermo spento o bloccato apre Mumla da
+     * sola, a schermo acceso compare in alto e basta toccarla.
+     */
+    private void showFullScreenLaunch(Intent launch) {
+        PendingIntent pi = PendingIntent.getActivity(this, 1, launch,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification n = new Notification.Builder(this, ALERT_CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_popup_sync)
+                .setContentTitle("Mumla chiusa")
+                .setContentText("Tocca per riaprire Mumla")
+                .setCategory(Notification.CATEGORY_CALL)
+                .setFullScreenIntent(pi, true)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .build();
+        getSystemService(NotificationManager.class).notify(ALERT_NOTIF_ID, n);
+        updateStatus("Mumla chiusa: aperta con notifica (manca 'Mostra sopra altre app')");
+    }
+
+    private void cancelFullScreenLaunch() {
+        getSystemService(NotificationManager.class).cancel(ALERT_NOTIF_ID);
+    }
+
     /** true se lo schermo e' acceso e sbloccato. */
     private boolean isScreenUsable() {
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
@@ -244,15 +274,15 @@ public class WatchdogService extends Service {
         // Se Mumla ha gia' una schermata in background la riporta davanti, altrimenti la crea
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
 
-        if (!Settings.canDrawOverlays(this)) {
-            // Senza il permesso Android 10+ blocca l'avvio dal background:
-            // lo segnaliamo in notifica (toccandola si apre Mumla).
-            updateStatus("Mumla CHIUSA - manca permesso 'Mostra sopra altre app'");
-            return;
-        }
         // 22-11-2026-3: Mumla sa che la apre il watchdog -> accende lo schermo e
         // si mostra anche sopra la schermata di blocco (vedi it.iw2dpo.PingProvider)
         launch.putExtra(EXTRA_FROM_WATCHDOG, true);
+        if (!Settings.canDrawOverlays(this)) {
+            // 29-11-2026: senza il permesso Android 10+ blocca l'avvio dal background.
+            // Piano B: notifica a schermo intero che apre Mumla.
+            showFullScreenLaunch(launch);
+            return;
+        }
         wakeScreenIfNeeded();
         try {
             startActivity(launch);
@@ -280,6 +310,10 @@ public class WatchdogService extends Service {
         NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "Watchdog Mumla",
                 NotificationManager.IMPORTANCE_LOW);
         getSystemService(NotificationManager.class).createNotificationChannel(ch);
+        // 29-11-2026: canale ad alta importanza, necessario per la notifica a schermo intero
+        NotificationChannel alert = new NotificationChannel(ALERT_CHANNEL_ID, "Apertura Mumla",
+                NotificationManager.IMPORTANCE_HIGH);
+        getSystemService(NotificationManager.class).createNotificationChannel(alert);
     }
 
     private Notification buildNotification(String text) {

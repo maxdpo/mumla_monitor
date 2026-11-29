@@ -13,6 +13,7 @@ layout activity_main
 string app_name
 string btn_battery
 string btn_overlay
+string btn_overlay_ok
 string btn_start
 string btn_stop
 string intro
@@ -20,3 +21,5 @@ string mode_foreground
 string mode_process
 string mode_title
 string mode_window
+string overlay_auto_hint
+string overlay_no_settings
