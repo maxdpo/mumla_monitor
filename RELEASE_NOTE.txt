@@ -2,6 +2,10 @@ This app launches Mumla when the radio powers on and monitors it, automatically 
 
 # Release note
 
+## 1.4-IW2DPO (29-11-2026)
+- **APK renamed**: the new app name will be `app\build\outputs\apk\debug\mumla_monitor.apk` instead of `app-debug.apk`
+- `install.bat` updated with the new apk name
+
 ## 1.3-IW2DPO (29-11-2026)
 - **"Mostra sopra altre app" chiesto in automatico**: all'apertura, 
 se il permesso manca, si apre da sola la pagina giusta (basta attivare l'interruttore). 

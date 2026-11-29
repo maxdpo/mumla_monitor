@@ -11,8 +11,8 @@ android {
         minSdk 26
         // 33: su Android 12 (P50pro) non servono i tipi di foreground service di Android 14
         targetSdk 33
-        versionCode 4
-        versionName "1.3-IW2DPO"
+        versionCode 5
+        versionName "1.4-IW2DPO"
     }
 
     compileOptions {
@@ -28,6 +28,13 @@ android {
 
     lint {
         abortOnError = false
+    }
+
+    // 29-11-2026: nome dell'APK generato -> mumla_monitor.apk (prima app-debug.apk)
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "mumla_monitor.apk"
+        }
     }
 }
 

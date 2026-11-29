@@ -2,8 +2,8 @@
 <!-- IW2DPO - MumlaMonitor: controlla ogni 60 s che Mumla sia viva, altrimenti la riapre -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="it.iw2dpo.mumlamonitor"
-    android:versionCode="4"
-    android:versionName="1.3-IW2DPO" >
+    android:versionCode="5"
+    android:versionName="1.4-IW2DPO" >
 
     <uses-sdk
         android:minSdkVersion="26"
