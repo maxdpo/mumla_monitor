@@ -4,6 +4,45 @@
             "outputFile": "it.iw2dpo.mumlamonitor.app-mergeDebugResources-2:/values/values.xml",
             "map": [
                 {
+                    "source": "C:\\mumla_monitor\\app\\src\\main\\res\\values\\colors.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "121",
+                        "endColumns": "56",
+                        "endOffsets": "173"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "56",
+                        "endOffsets": "107"
+                    }
+                },
+                {
+                    "source": "C:\\mumla_monitor\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "-1,-1,14,13,-1,-1,-1,-1,-1,-1,-1,-1,-1,16,15",
+                        "startColumns": "-1,-1,4,4,-1,-1,-1,-1,-1,-1,-1,-1,-1,4,4",
+                        "startOffsets": "-1,-1,1178,1139,-1,-1,-1,-1,-1,-1,-1,-1,-1,1304,1219",
+                        "endColumns": "-1,-1,39,37,-1,-1,-1,-1,-1,-1,-1,-1,-1,116,83",
+                        "endOffsets": "-1,-1,1213,1172,-1,-1,-1,-1,-1,-1,-1,-1,-1,1416,1298"
+                    },
+                    "to": {
+                        "startLines": "3,4,5,6,7,8,9,10,11,12,13,14,15,16,17",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "112,162,240,280,318,397,479,654,801,888,950,1039,1144,1261,1378",
+                        "endColumns": "49,77,39,37,78,81,174,146,86,61,88,104,116,116,83",
+                        "endOffsets": "157,235,275,313,392,474,649,796,883,945,1034,1139,1256,1373,1457"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "C:\\Users\\max\\.gradle\\daemon\\8.13\\it.iw2dpo.mumlamonitor.app-mergeDebugResources-2:\\values\\values.xml",
+            "map": [
+                {
                     "source": "C:\\mumla_monitor\\app\\src\\main\\res\\values\\strings.xml",
                     "from": {
                         "startLines": "2,8,4,5,13,14,3,12,10,9,11,6,7",

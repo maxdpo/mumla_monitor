@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-57:12
-INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-57:12
-INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-57:12
-INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-57:12
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-58:12
+INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-58:12
+INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-58:12
+INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:3:1-58:12
 	package
 		INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml
 	android:versionName
@@ -55,60 +55,62 @@ ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:23:9-60
 	android:name
 		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:23:18-57
 application
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:26:5-56:19
-INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:26:5-56:19
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:26:5-57:19
+INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:26:5-57:19
 	android:extractNativeLibs
 		INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml
 	android:label
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:29:9-41
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:30:9-41
+	android:roundIcon
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:29:9-54
 	android:icon
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:28:9-55
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:28:9-43
 	android:allowBackup
 		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:27:9-35
 	android:theme
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:30:9-74
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:31:9-74
 activity#it.iw2dpo.mumlamonitor.MainActivity
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:32:9-40:20
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:33:9-41:20
 	android:launchMode
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:35:13-43
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:36:13-43
 	android:exported
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:34:13-36
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:35:13-36
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:33:13-41
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:34:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:36:13-39:29
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:37:13-40:29
 action#android.intent.action.MAIN
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:37:17-69
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:38:17-69
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:37:25-66
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:38:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:38:17-77
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:39:17-77
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:38:27-74
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:39:27-74
 service#it.iw2dpo.mumlamonitor.WatchdogService
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:42:9-44:40
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:43:9-45:40
 	android:exported
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:44:13-37
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:45:13-37
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:43:13-44
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:44:13-44
 receiver#it.iw2dpo.mumlamonitor.BootReceiver
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:46:9-55:20
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:47:9-56:20
 	android:exported
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:48:13-36
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:49:13-36
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:47:13-41
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:48:13-41
 intent-filter#action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.MY_PACKAGE_REPLACED
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:51:13-54:29
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:52:13-55:29
 	android:priority
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:51:28-50
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:52:28-50
 action#android.intent.action.BOOT_COMPLETED
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:52:17-79
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:53:17-79
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:52:25-76
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:53:25-76
 action#android.intent.action.MY_PACKAGE_REPLACED
-ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:53:17-84
+ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:54:17-84
 	android:name
-		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:53:25-81
+		ADDED from C:\mumla_monitor\app\src\main\AndroidManifest.xml:54:25-81
 uses-sdk
 INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\mumla_monitor\app\src\main\AndroidManifest.xml

@@ -11,6 +11,8 @@
     <string name="mode_process">Solo se è chiusa (processo terminato o crash)</string>
     <string name="mode_window">Anche se è tolta dalle app recenti (consigliato)</string>
     <string name="mode_foreground">Sempre in primo piano: anche se si apre un\'altra app (dopo 1-2 minuti, non a schermo spento/bloccato)</string>
-    <string name="btn_start">Avvia controllo</string>
-    <string name="btn_stop">Ferma controllo</string>
+    <string name="btn_on">ON</string>
+    <string name="btn_off">OFF</string>
+    <string name="toast_on">MumlaMonitor ACCESO: controllo di Mumla attivo</string>
+    <string name="toast_off">MumlaMonitor SPENTO: puoi usare altre app (resta spento anche dopo il riavvio)</string>
 </resources>

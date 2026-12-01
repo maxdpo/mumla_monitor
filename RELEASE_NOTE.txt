@@ -2,6 +2,22 @@ This app launches Mumla when the radio powers on and monitors it, automatically 
 
 # Release note
 
+## 1.5-IW2DPO (01-12-2026)
+- **ON / OFF buttons**: two large buttons at the top of the screen replace
+  "Avvia controllo" / "Ferma controllo". ON (green) enables the monitor,
+  OFF (red) disables it completely so other apps can be used without
+  Mumla being brought back to the foreground.
+- OFF stops the watchdog service, removes any pending "Mumla closed"
+  full-screen notification and stays OFF after a reboot (the boot receiver
+  and the app start-up respect the user's choice).
+- A ping already in progress when OFF is pressed is ignored, and Android
+  can no longer restart the service on its own while it is OFF.
+- The status text now shows "MumlaMonitor: ON" or "MumlaMonitor: OFF".
+- **New icon**: adaptive launcher icon (Android 8+) showing a monitor with a
+  green heartbeat line on a blue background; the same monitor shape is used
+  as the notification icon.
+- versionCode 6, versionName 1.5-IW2DPO.
+
 ## 1.4-IW2DPO (29-11-2026)
 - **APK renamed**: the new app name will be `app\build\outputs\apk\debug\mumla_monitor.apk` instead of `app-debug.apk`
 - `install.bat` updated with the new apk name

@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -27,6 +28,12 @@ public class MainActivity extends Activity {
 
     private TextView status;
     private Button overlayButton;
+    private Button onButton;
+    private Button offButton;
+
+    private static final int COLOR_ON = 0xFF2E7D32;   // green
+    private static final int COLOR_OFF = 0xFFC62828;  // red
+    private static final int COLOR_IDLE = 0xFF9E9E9E; // grey (not selected)
 
     /** 29-11-2026: la pagina del permesso si apre da sola una volta per avvio dell'app. */
     private static boolean overlayAutoAsked = false;
@@ -62,12 +69,18 @@ public class MainActivity extends Activity {
         Button battery = findViewById(R.id.btn_battery);
         battery.setOnClickListener(v -> requestIgnoreBattery());
 
-        findViewById(R.id.btn_start).setOnClickListener(v -> {
+        // 01-12-2026 (1.5): ON / OFF buttons. OFF disables the monitor completely
+        // (service stopped, no restart at boot) so other apps can be used.
+        onButton = findViewById(R.id.btn_on);
+        offButton = findViewById(R.id.btn_off);
+        onButton.setOnClickListener(v -> {
             WatchdogService.start(this);
+            Toast.makeText(this, R.string.toast_on, Toast.LENGTH_SHORT).show();
             refresh();
         });
-        findViewById(R.id.btn_stop).setOnClickListener(v -> {
+        offButton.setOnClickListener(v -> {
             WatchdogService.stop(this);
+            Toast.makeText(this, R.string.toast_off, Toast.LENGTH_LONG).show();
             refresh();
         });
 
@@ -150,7 +163,12 @@ public class MainActivity extends Activity {
         boolean batteryOk = ((PowerManager) getSystemService(POWER_SERVICE))
                 .isIgnoringBatteryOptimizations(getPackageName());
 
-        String s = "Controllo: " + (enabled ? "ATTIVO (ogni 60 s)" : "FERMO") + "\n\n"
+        // 01-12-2026 (1.5): the selected button is coloured, the other one is grey
+        onButton.setBackgroundTintList(ColorStateList.valueOf(enabled ? COLOR_ON : COLOR_IDLE));
+        offButton.setBackgroundTintList(ColorStateList.valueOf(enabled ? COLOR_IDLE : COLOR_OFF));
+
+        String s = "MumlaMonitor: " + (enabled ? "ON - controllo ATTIVO (ogni 60 s)"
+                        : "OFF - controllo SPENTO") + "\n\n"
                 + (overlayOk ? "✔" : "✘") + " Mostra sopra altre app\n"
                 + (batteryOk ? "✔" : "✘") + " Escluso da ottimizzazione batteria\n\n"
                 + "Ultimo controllo:\n" + p.getString(WatchdogService.KEY_LAST_CHECK, "-") + "\n\n"

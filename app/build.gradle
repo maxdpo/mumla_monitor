@@ -11,8 +11,8 @@ android {
         minSdk 26
         // 33: su Android 12 (P50pro) non servono i tipi di foreground service di Android 14
         targetSdk 33
-        versionCode 5
-        versionName "1.4-IW2DPO"
+        versionCode 6
+        versionName "1.5-IW2DPO"
     }
 
     compileOptions {

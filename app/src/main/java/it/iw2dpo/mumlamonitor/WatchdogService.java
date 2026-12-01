@@ -100,6 +100,13 @@ public class WatchdogService extends Service {
     static void stop(Context ctx) {
         prefs(ctx).edit().putBoolean(KEY_ENABLED, false).apply();
         ctx.stopService(new Intent(ctx, WatchdogService.class));
+        // 01-12-2026 (1.5): OFF also removes a pending "Mumla closed" full-screen notification
+        ctx.getSystemService(NotificationManager.class).cancel(ALERT_NOTIF_ID);
+    }
+
+    /** 01-12-2026 (1.5): true when the user switched the monitor ON. */
+    static boolean isEnabled(Context ctx) {
+        return prefs(ctx).getBoolean(KEY_ENABLED, true);
     }
 
     static SharedPreferences prefs(Context ctx) {
@@ -121,6 +128,11 @@ public class WatchdogService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         handler.removeCallbacks(checkTask);
+        // 01-12-2026 (1.5): monitor switched OFF -> do not run (e.g. sticky restart by Android)
+        if (!isEnabled(this)) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         // primo controllo dopo 5 s (es. dopo il boot lasciamo partire il sistema)
         handler.postDelayed(checkTask, 5_000L);
         return START_STICKY; // se Android uccide il servizio, lo ricrea
@@ -141,6 +153,7 @@ public class WatchdogService extends Service {
     // ---------------------------------------------------------------- logica del controllo
 
     private void checkMumla() {
+        if (!isEnabled(this)) return;
         final String pkg = findMumlaPackage();
         if (pkg == null) {
             updateStatus("Mumla non installata!");
@@ -151,6 +164,8 @@ public class WatchdogService extends Service {
         // altrimenti arriva il valore iniziale RESULT_CANCELED.
         sendOrderedBroadcast(ping, null, new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
+                // 01-12-2026 (1.5): switched OFF while the ping was running -> do nothing
+                if (!isEnabled(WatchdogService.this)) return;
                 if (getResultCode() != Activity.RESULT_OK) {
                     notVisibleCount = 0;
                     Log.w(TAG, "Mumla non risponde: la riapro");
@@ -237,7 +252,7 @@ public class WatchdogService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 1, launch,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(this, ALERT_CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_popup_sync)
+                .setSmallIcon(R.drawable.ic_stat_monitor)
                 .setContentTitle("Mumla chiusa")
                 .setContentText("Tocca per riaprire Mumla")
                 .setCategory(Notification.CATEGORY_CALL)
@@ -320,7 +335,7 @@ public class WatchdogService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 0,
                 new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_popup_sync)
+                .setSmallIcon(R.drawable.ic_stat_monitor)
                 .setContentTitle("MumlaMonitor")
                 .setContentText(text)
                 .setContentIntent(pi)
